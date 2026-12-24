@@ -21,7 +21,3 @@ jobs:
           name: TVBoxOS-apk
           path: app/build/outputs/apk/**/*.apk
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Build with Gradle
-      run: ./gradlew build
