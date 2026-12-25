@@ -39,7 +39,7 @@ jobs:
           fi
           
           LAST_COMMIT=$(cat last_commit.txt)
-          LATEST_COMMIT=$(git ls-remote https://github.com/q215613905/TVBoxOS.git HEAD | cut -f1)
+          LATEST_COMMIT=$(git ls-remote https://github.com/chinazhx921/TVBoxOS.git HEAD | cut -f1)
           
           echo "Last built commit: $LAST_COMMIT"
           echo "Latest commit: $LATEST_COMMIT"
@@ -58,7 +58,7 @@ jobs:
       - name: Clone TVBoxOS
         if: steps.check_commit.outputs.should_build == 'true'
         run: |
-          git clone https://github.com/q215613905/TVBoxOS.git TVBoxOSC
+          git clone https://github.com/chinazhx921/TVBoxOS.git TVBoxOSC
           cd TVBoxOSC
           git log -1 --oneline
 
@@ -75,12 +75,6 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Version: $VERSION"
 
-      - name: Setup Java
-        if: steps.check_commit.outputs.should_build == 'true' && matrix.java_ver != ''
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: ${{ matrix.java_ver }}
 
       - name: Setup Gradle
         if: steps.check_commit.outputs.should_build == 'true'
@@ -94,7 +88,8 @@ jobs:
         if: steps.check_commit.outputs.should_build == 'true'
         run: |
           cd TVBoxOSC
-          ./gradlew assembleDebug --stacktrace
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew assembleJava32Debug --stacktrace
 
       - name: Sign APK
         if: steps.check_commit.outputs.should_build == 'true'
