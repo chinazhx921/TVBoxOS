@@ -1,0 +1,160 @@
+name: Build TVBoxOSC
+
+on:
+  schedule:
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Rebuild even if no new commit'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Check New Commit
+        id: check_commit
+        run: |
+          if [ ! -f last_commit.txt ]; then
+            echo "No last_commit.txt found, will build"
+            echo "should_build=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          
+          LAST_COMMIT=$(cat last_commit.txt)
+          LATEST_COMMIT=$(git ls-remote https://github.com/q215613905/TVBoxOS.git HEAD | cut -f1)
+          
+          echo "Last built commit: $LAST_COMMIT"
+          echo "Latest commit: $LATEST_COMMIT"
+          
+          if [ "$LAST_COMMIT" != "$LATEST_COMMIT" ]; then
+            echo "New commit detected, will build"
+            echo "should_build=true" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.rebuild }}" = "true" ]; then
+            echo "Rebuild requested, will build"
+            echo "should_build=true" >> $GITHUB_OUTPUT
+          else
+            echo "No new commit, skipping build"
+            echo "should_build=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Clone TVBoxOS
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: |
+          git clone https://github.com/q215613905/TVBoxOS.git TVBoxOSC
+          cd TVBoxOSC
+          git log -1 --oneline
+
+      - name: Get Version Info
+        if: steps.check_commit.outputs.should_build == 'true'
+        id: version
+        run: |
+          cd TVBoxOSC
+          COMMIT_HASH=$(git rev-parse HEAD)
+          SHORT_HASH=$(git rev-parse --short HEAD)
+          echo "commit_hash=$COMMIT_HASH" >> $GITHUB_OUTPUT
+          echo "short_hash=$SHORT_HASH" >> $GITHUB_OUTPUT
+          VERSION="v${SHORT_HASH}"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Version: $VERSION"
+
+      - name: Setup Java
+        if: steps.check_commit.outputs.should_build == 'true' && matrix.java_ver != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java_ver }}
+
+      - name: Setup Gradle
+        if: steps.check_commit.outputs.should_build == 'true'
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: chmod +x TVBoxOSC/gradlew
+
+      - name: Build APK
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: |
+          cd TVBoxOSC
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Sign APK
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: |
+          APK_PATH=$(find TVBoxOSC -name "*.apk" -type f | head -n 1)
+          echo "Found APK: $APK_PATH"
+          
+          # 使用仓库中的 jks 文件进行签名
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign \
+            --ks .github/workflows/TVBoxOSC.jks \
+            --ks-key-alias TVBoxOSC \
+            --ks-pass pass:q215613905 \
+            --key-pass pass:q215613905 \
+            --out TVBoxOSC-release.apk \
+            "$APK_PATH"
+          
+          echo "Signed APK: TVBoxOSC-release.apk"
+          ls -lh TVBoxOSC-release.apk
+
+      - name: Update last_commit.txt
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: |
+          echo "${{ steps.version.outputs.commit_hash }}" > last_commit.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add last_commit.txt
+          git commit -m "Update last_commit.txt to ${{ steps.version.outputs.short_hash }}" || echo "No changes to commit"
+          git push
+
+      - name: Delete old release
+        if: steps.check_commit.outputs.should_build == 'true'
+        run: |
+          # 删除已存在的同名 release（如果存在）
+          gh release delete TVBoxOSC --yes || true
+          # 删除对应的 tag
+          git push --delete origin TVBoxOSC || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Release
+        if: steps.check_commit.outputs.should_build == 'true'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: TVBoxOSC
+          name: TVBoxOSC ${{ steps.version.outputs.version }}
+          files: TVBoxOSC-release.apk
+          body: |
+            ## TVBoxOSC Build
+            
+            - **Version**: ${{ steps.version.outputs.version }}
+            - **Commit**: ${{ steps.version.outputs.commit_hash }}
+            - **Build Time**: ${{ github.event.head_commit.timestamp }}
+            
+            This is an automated build from the latest commit.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload APK Artifact
+        if: steps.check_commit.outputs.should_build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TVBoxOSC-${{ steps.version.outputs.version }}
+          path: TVBoxOSC-release.apk
