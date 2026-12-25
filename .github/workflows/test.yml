@@ -91,22 +91,12 @@ jobs:
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           ./gradlew assembleJava32Debug --stacktrace
 
-      - name: Sign APK
+      - name: Prepare APK
         if: steps.check_commit.outputs.should_build == 'true'
         run: |
           APK_PATH=$(find TVBoxOSC -name "*.apk" -type f | head -n 1)
           echo "Found APK: $APK_PATH"
-          
-          # 使用仓库中的 jks 文件进行签名
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign \
-            --ks .github/workflows/TVBoxOSC.jks \
-            --ks-key-alias TVBoxOSC \
-            --ks-pass pass:q215613905 \
-            --key-pass pass:q215613905 \
-            --out TVBoxOSC-release.apk \
-            "$APK_PATH"
-          
-          echo "Signed APK: TVBoxOSC-release.apk"
+          cp "$APK_PATH" TVBoxOSC-release.apk
           ls -lh TVBoxOSC-release.apk
 
       - name: Update last_commit.txt
