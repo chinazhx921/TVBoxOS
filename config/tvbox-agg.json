@@ -75,7 +75,16 @@
    "changeable": 1
   },
   {
-   "key": "agg_8",
+   "name": "第一资源",
+   "api": "https://caiji.diyizy.net/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_8"
+  },
+  {
+   "key": "agg_9",
    "name": "魔都影视",
    "type": 1,
    "api": "https://www.moduzy.com/api.php/provide/vod",
@@ -84,7 +93,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_9",
+   "key": "agg_10",
    "name": "极速资源",
    "type": 1,
    "api": "https://jszyapi.com/api.php/provide/vod",
@@ -93,7 +102,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_10",
+   "key": "agg_11",
    "name": "茅台资源",
    "type": 1,
    "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
@@ -102,7 +111,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_11",
+   "key": "agg_12",
    "name": "红牛资源3",
    "type": 1,
    "api": "https://www.hongniuzy3.com/api.php/provide/vod",
@@ -111,7 +120,34 @@
    "changeable": 1
   },
   {
-   "key": "agg_12",
+   "name": "大众",
+   "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_13"
+  },
+  {
+   "name": "ikun资源",
+   "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_14"
+  },
+  {
+   "name": "暴风镜像",
+   "api": "https://bfzy2.tv/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_15"
+  },
+  {
+   "key": "agg_16",
    "name": "金鹰点播",
    "type": 1,
    "api": "https://jinyingzy.com/api.php/provide/vod",
@@ -120,7 +156,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_13",
+   "key": "agg_17",
    "name": "光速HTTP",
    "type": 1,
    "api": "http://api.guangsuapi.com/api.php/provide/vod",
@@ -129,7 +165,25 @@
    "changeable": 1
   },
   {
-   "key": "agg_14",
+   "name": "西瓜",
+   "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_18"
+  },
+  {
+   "name": "极速零一",
+   "api": "https://ww96.taiee.xyz/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_19"
+  },
+  {
+   "key": "agg_20",
    "name": "虎牙资源",
    "type": 1,
    "api": "https://www.huyaapi.com/api.php/provide/vod",
@@ -138,7 +192,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_15",
+   "key": "agg_21",
    "name": "1080JSON",
    "type": 1,
    "api": "https://api.1080zyku.com/inc/apijson.php",
@@ -147,7 +201,7 @@
    "changeable": 1
   },
   {
-   "key": "agg_16",
+   "key": "agg_22",
    "name": "乐子资源",
    "type": 1,
    "api": "https://cj.lziapi.com/api.php/provide/vod",
@@ -156,7 +210,25 @@
    "changeable": 1
   },
   {
-   "key": "agg_17",
+   "name": "如意影视",
+   "api": "http://cj.rycjapi.com/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_23"
+  },
+  {
+   "name": "金鹰资源",
+   "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_24"
+  },
+  {
+   "key": "agg_25",
    "name": "如意资源",
    "type": 1,
    "api": "https://cj.rycjapi.com/api.php/provide/vod",
@@ -165,7 +237,16 @@
    "changeable": 1
   },
   {
-   "key": "agg_18",
+   "name": "虎牙采集",
+   "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_26"
+  },
+  {
+   "key": "agg_27",
    "name": "爱奇艺资源",
    "type": 1,
    "api": "https://iqiyizyapi.com/api.php/provide/vod",
@@ -174,7 +255,25 @@
    "changeable": 1
   },
   {
-   "key": "agg_19",
+   "name": "量子二号",
+   "api": "https://lzizy8.com/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_28"
+  },
+  {
+   "name": "ffzy.tv",
+   "api": "http://ffzy.tv/api.php/provide/vod",
+   "type": 1,
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "key": "agg_29"
+  },
+  {
+   "key": "agg_30",
    "name": "360资源",
    "type": 1,
    "api": "https://360zy.com/api.php/provide/vod",
