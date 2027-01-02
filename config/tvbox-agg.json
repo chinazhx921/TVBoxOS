@@ -1,0 +1,228 @@
+{
+ "spider": "",
+ "wallpaper": "",
+ "sites": [
+  {
+   "key": "agg_0",
+   "name": "淘片资源",
+   "type": 1,
+   "api": "https://taopianapi.com/cjapi/mc/vod/json/m3u8.html",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_1",
+   "name": "iKun资源",
+   "type": 1,
+   "api": "https://ikunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_2",
+   "name": "魔都动漫",
+   "type": 1,
+   "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_3",
+   "name": "樱花资源",
+   "type": 1,
+   "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_4",
+   "name": "魔都资源",
+   "type": 1,
+   "api": "https://www.mdzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_5",
+   "name": "鲸鱼资源",
+   "type": 1,
+   "api": "https://jyzyapi.com/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_6",
+   "name": "厂长资源",
+   "type": 1,
+   "api": "https://api.changzhang.tv/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_7",
+   "name": "红牛资源",
+   "type": 1,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_8",
+   "name": "魔都影视",
+   "type": 1,
+   "api": "https://www.moduzy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_9",
+   "name": "极速资源",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_10",
+   "name": "茅台资源",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_11",
+   "name": "红牛资源3",
+   "type": 1,
+   "api": "https://www.hongniuzy3.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_12",
+   "name": "金鹰点播",
+   "type": 1,
+   "api": "https://jinyingzy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_13",
+   "name": "光速HTTP",
+   "type": 1,
+   "api": "http://api.guangsuapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_14",
+   "name": "虎牙资源",
+   "type": 1,
+   "api": "https://www.huyaapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_15",
+   "name": "1080JSON",
+   "type": 1,
+   "api": "https://api.1080zyku.com/inc/apijson.php",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_16",
+   "name": "乐子资源",
+   "type": 1,
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_17",
+   "name": "如意资源",
+   "type": 1,
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_18",
+   "name": "爱奇艺资源",
+   "type": 1,
+   "api": "https://iqiyizyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "agg_19",
+   "name": "360资源",
+   "type": 1,
+   "api": "https://360zy.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  }
+ ],
+ "doh": [
+  {
+   "name": "AliDNS",
+   "url": "https://dns.alidns.com/dns-query",
+   "ips": [
+    "223.5.5.5",
+    "223.6.6.6"
+   ]
+  },
+  {
+   "name": "DNSPod",
+   "url": "https://doh.pub/dns-query",
+   "ips": [
+    "119.29.29.29",
+    "119.28.28.28"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "name": "广告过滤",
+   "hosts": [
+    "*"
+   ],
+   "regex": [
+    "(?i)ads?\\.",
+    "(?i)banner"
+   ]
+  }
+ ],
+ "ads": [
+  "*.doubleclick.net"
+ ],
+ "lives": [
+  {
+   "name": "直播",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/chinazhx921/TvBox/main/live.m3u",
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+   "logo": "https://epg.112114.xyz/logo/{name}.png"
+  }
+ ]
+}
