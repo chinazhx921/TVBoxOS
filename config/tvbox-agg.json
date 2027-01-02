@@ -324,6 +324,13 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
+   "name": "综合直播",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/chinazhx921/TVBoxOS/main/config/live-all.m3u",
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+   "logo": "https://epg.112114.xyz/logo/{name}.png"
+  },
+  {
    "name": "直播",
    "type": 0,
    "url": "https://raw.githubusercontent.com/chinazhx921/TvBox/main/live.m3u",
